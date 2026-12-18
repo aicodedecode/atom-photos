@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATom Photos — free image resize, compress & convert</title>
+<meta name="description" content="Resize, compress and convert photos right in your browser. Nothing is uploaded — 100% private. Part of ATom Tools, powered by profitai.in.">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%23E6B450"/><text x="32" y="43" font-family="Arial,sans-serif" font-size="26" font-weight="bold" text-anchor="middle" fill="%2315130c">PH</text></svg>'>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0D0F12;--panel:rgba(255,255,255,.03);--line:rgba(255,255,255,.09);--amber:#E6B450;--txt:#ECEDEF;--dim:#9BA1A8}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--txt);font-family:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased;min-height:100vh;background-image:radial-gradient(900px 480px at 75% -10%,rgba(230,180,80,.09),transparent 60%),radial-gradient(700px 400px at -10% 30%,rgba(120,160,255,.05),transparent 55%)}
+a{color:var(--amber);text-decoration:none}a:hover{text-decoration:underline}
+.top{max-width:1080px;margin:0 auto;padding:22px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.tile{width:44px;height:44px;border-radius:12px;background:var(--amber);color:#15130c;font-weight:700;font-size:17px;display:flex;align-items:center;justify-content:center;letter-spacing:.5px;box-shadow:0 0 0 1px rgba(230,180,80,.35),0 8px 24px rgba(230,180,80,.15)}
+.name{font-weight:700;font-size:18px}.tag{font-size:12.5px;color:var(--dim)}
+.priv{font-size:12.5px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:7px 14px}
+main{max-width:1080px;margin:0 auto;padding:34px 20px 30px}
+.hero h1{font-size:clamp(30px,5vw,46px);line-height:1.12;margin:0 0 12px;letter-spacing:-.5px}
+.hero .sub{color:var(--dim);max-width:660px;margin:0;font-size:15.5px}
+.drop{margin-top:26px;border:1.5px dashed rgba(230,180,80,.35);border-radius:18px;background:var(--panel);padding:34px 20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop.hot,.drop:hover{border-color:var(--amber);background:rgba(230,180,80,.06)}
+.drop-icon{width:46px;height:46px;margin:0 auto 10px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center}
+.drop strong{font-size:16.5px}.drop .hint{color:var(--dim);font-size:13.5px;margin-top:4px}
+.controls{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:11.5px;text-transform:uppercase;letter-spacing:.8px;color:var(--dim)}
+select,input[type=number]{background:#14171d;color:var(--txt);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font:inherit;font-size:14px;outline:none}
+select:focus,input:focus{border-color:rgba(230,180,80,.6)}
+#customWrap input{width:120px}
+.qwrap{display:flex;align-items:center;gap:10px;height:42px}
+input[type=range]{accent-color:var(--amber);width:150px}
+#qVal{font-size:13px;color:var(--dim);min-width:42px}
+.btn{background:var(--amber);color:#15130c;border:0;border-radius:10px;padding:11px 18px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.btn:hover{filter:brightness(1.06)}.btn:disabled{opacity:.55;cursor:default}
+.btn.ghost{background:transparent;color:var(--txt);border:1px solid var(--line);font-weight:500}
+.btn.ghost:hover{border-color:rgba(230,180,80,.5);color:var(--amber)}
+.summary{margin-top:18px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;border:1px solid var(--line);border-radius:14px;padding:14px 18px;background:var(--panel)}
+.stat{font-size:12px;color:var(--dim);text-transform:uppercase;letter-spacing:.7px}.stat b{color:var(--txt);font-size:16px;display:block;letter-spacing:0;text-transform:none}
+.summary .spacer{flex:1}
+.grid{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:14px;background:var(--panel);overflow:hidden;display:flex;flex-direction:column}
+.thumb{height:150px;background:#0a0c0f;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line)}
+.thumb img{max-width:100%;max-height:100%;object-fit:contain}
+.meta{padding:12px 14px 14px;display:flex;flex-direction:column;gap:5px}
+.fname{font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dim{font-size:12.5px;color:var(--dim)}
+.out{font-size:12.5px;color:var(--amber);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.save{font-size:11px;background:rgba(230,180,80,.14);border:1px solid rgba(230,180,80,.4);color:var(--amber);border-radius:999px;padding:2px 8px}
+.row{display:flex;gap:8px;margin-top:6px}
+.pending{font-style:italic}
+footer{max-width:1080px;margin:0 auto;padding:24px 20px 34px;color:var(--dim);font-size:13px;text-align:center;border-top:1px solid var(--line)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,12px);background:#181b21;border:1px solid var(--line);color:var(--txt);padding:10px 16px;border-radius:10px;font-size:13.5px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:9}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:600px){.priv{display:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="tile">PH</div>
+    <div>
+      <div class="name">ATom Photos</div>
+      <div class="tag">powered by <a href="https://profitai.in" target="_blank" rel="noopener">profitai.in</a></div>
+    </div>
+  </div>
+  <div class="priv">100% private · nothing leaves your device</div>
+</header>
+
+<main>
+  <section class="hero">
+    <h1>Shrink photos. Keep the quality.<br>Nothing gets uploaded.</h1>
+    <p class="sub">Resize, compress and convert images in your browser. EXIF and all other metadata are stripped on every export. Free forever — no account, no tracking.</p>
+  </section>
+
+  <section class="drop" id="drop" role="button" tabindex="0" aria-label="Add images">
+    <input type="file" id="picker" accept="image/*" multiple hidden>
+    <div class="drop-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#E6B450" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m6 9 6 6 6-6"/><path d="M4 21h16"/></svg>
+    </div>
+    <strong>Drop images here</strong>
+    <div class="hint">or click to pick · paste works too · batch supported</div>
+  </section>
+
+  <section class="controls" id="controls" hidden>
+    <div class="field">
+      <label for="resize">Resize</label>
+      <select id="resize">
+        <option value="keep">Keep original size</option>
+        <option value="1920">Max 1920 px wide</option>
+        <option value="1280">Max 1280 px wide</option>
+        <option value="1080">Max 1080 px wide</option>
+        <option value="800">Max 800 px wide</option>
+        <option value="640">Max 640 px wide</option>
+        <option value="custom">Custom width</option>
+      </select>
+    </div>
+    <div class="field" id="customWrap" hidden>
+      <label for="customWidth">Width (px)</label>
+      <input type="number" id="customWidth" min="16" max="8000" step="1">
+    </div>
+    <div class="field">
+      <label for="fmt">Format</label>
+      <select id="fmt">
+        <option value="keep">Keep original</option>
+        <option value="jpeg">JPEG</option>
+        <option value="png">PNG</option>
+        <option value="webp">WebP</option>
+      </select>
+    </div>
+    <div class="field">
+      <label for="quality">Quality (JPEG / WebP)</label>
+      <div class="qwrap">
+        <input type="range" id="quality" min="40" max="100" step="1">
+        <span id="qVal"></span>
+      </div>
+    </div>
+    <button class="btn" id="processBtn" type="button">Process</button>
+    <button class="btn ghost" id="clearBtn" type="button">Clear all</button>
+  </section>
+
+  <section class="summary" id="summary" hidden>
+    <div class="stat">Original<b id="sumIn">—</b></div>
+    <div class="stat">After<b id="sumOut">—</b></div>
+    <div class="stat">Saved<b id="sumSaved">—</b></div>
+    <div class="spacer"></div>
+    <button class="btn ghost" id="dlAllBtn" type="button">Download all</button>
+  </section>
+
+  <section class="grid" id="grid" hidden></section>
+</main>
+
+<footer>ATom Photos — free forever · part of <a href="https://aicodedecode.github.io/portfolio/" target="_blank" rel="noopener">ATom Tools</a> · your images never leave this page</footer>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+"use strict";
+var LS='atom_photos_settings';
+var items=[],uid=0;
+var state={resize:'keep',custom:1280,fmt:'keep',quality:80};
+var EXT={'image/jpeg':'jpg','image/png':'png','image/webp':'webp'};
+var WEBP_OK=(function(){try{return document.createElement('canvas').toDataURL('image/webp').indexOf('data:image/webp')===0;}catch(e){return false;}})();
+
+function $(s){return document.querySelector(s);}
+function clamp(n,a,b){n=Number(n);if(isNaN(n))n=a;return Math.min(b,Math.max(a,n));}
+function fmtBytes(n){if(!isFinite(n))return '—';if(n<1024)return n+' B';var kb=n/1024;if(kb<1024)return (kb<10?kb.toFixed(1):Math.round(kb))+' KB';var mb=kb/1024;return (mb<10?mb.toFixed(2):mb.toFixed(1))+' MB';}
+var toastT;
+function toast(m){var t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toastT);toastT=setTimeout(function(){t.classList.remove('on');},2800);}
+
+try{var s=JSON.parse(localStorage.getItem(LS)||'{}');if(s&&typeof s==='object')state=Object.assign(state,s);}catch(e){}
+if(['keep','1920','1280','1080','800','640','custom'].indexOf(state.resize)<0)state.resize='keep';
+if(['keep','jpeg','png','webp'].indexOf(state.fmt)<0)state.fmt='keep';
+state.quality=clamp(state.quality,40,100);
+state.custom=clamp(state.custom,16,8000);
+function save(){try{localStorage.setItem(LS,JSON.stringify(state));}catch(e){}}
+
+var resizeSel=$('#resize'),customWrap=$('#customWrap'),customIn=$('#customWidth'),fmtSel=$('#fmt'),qIn=$('#quality'),qVal=$('#qVal');
+resizeSel.value=state.resize;fmtSel.value=state.fmt;qIn.value=state.quality;customIn.value=state.custom;qVal.textContent=state.quality+'%';
+function syncCustom(){customWrap.hidden=state.resize!=='custom';}
+syncCustom();
+resizeSel.addEventListener('change',function(){state.resize=resizeSel.value;syncCustom();save();});
+customIn.addEventListener('change',function(){state.custom=clamp(customIn.value,16,8000);customIn.value=state.custom;save();});
+fmtSel.addEventListener('change',function(){state.fmt=fmtSel.value;save();});
+qIn.addEventListener('input',function(){state.quality=clamp(qIn.value,40,100);qVal.textContent=state.quality+'%';});
+qIn.addEventListener('change',save);
+
+function addFiles(list){
+  var arr=[];
+  for(var i=0;i<list.length;i++){var f=list[i];if(f&&f.type&&f.type.indexOf('image/')===0)arr.push(f);}
+  if(!arr.length){toast('No images in that drop');return;}
+  arr.forEach(function(f){
+    var url=URL.createObjectURL(f);
+    var img=new Image();
+    img.onload=function(){
+      items.push({id:++uid,file:f,name:f.name||'image',url:url,img:img,w:img.naturalWidth||img.width,h:img.naturalHeight||img.height,size:f.size||0,out:null});
+      render();
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);toast('Could not read '+(f.name||'one image'));};
+    img.src=url;
+  });
+}
+
+function outType(it){
+  var f=state.fmt;
+  if(f==='jpeg')return 'image/jpeg';
+  if(f==='png')return 'image/png';
+  if(f==='webp'&&WEBP_OK)return 'image/webp';
+  if(f==='webp')return 'image/jpeg';
+  var t=(it.file.type||'').toLowerCase();
+  if(t==='image/jpeg'||t==='image/png'||t==='image/webp'&&WEBP_OK)return t;
+  if(t==='image/webp')return 'image/jpeg';
+  return 'image/jpeg';
+}
+function targetDims(it){
+  if(state.resize==='keep')return {w:it.w,h:it.h};
+  var max=state.resize==='custom'?Math.round(state.custom):parseInt(state.resize,10);
+  if(!(max>0))max=1280;
+  if(it.w<=max)return {w:it.w,h:it.h};
+  return {w:max,h:Math.max(1,Math.round(it.h*max/it.w))};
+}
+function process(){
+  if(!items.length){toast('Add images first');return;}
+  var btn=$('#processBtn');btn.disabled=true;btn.textContent='Processing…';
+  var pending=items.length,anyFail=false,webpFellBack=false;
+  items.forEach(function(it){
+    var type=outType(it);
+    if(type==='image/jpeg'&&/image\/webp/i.test(it.file.type||''))webpFellBack=true;
+    var d=targetDims(it);
+    var c=document.createElement('canvas');c.width=d.w;c.height=d.h;
+    var ctx=c.getContext('2d');
+    if(type==='image/jpeg'){ctx.fillStyle='#ffffff';ctx.fillRect(0,0,c.width,c.height);}
+    ctx.drawImage(it.img,0,0,d.w,d.h);
+    var q=(type==='image/jpeg'||type==='image/webp')?state.quality/100:undefined;
+    c.toBlob(function(blob){
+      if(blob){
+        if(it.out&&it.out.url)URL.revokeObjectURL(it.out.url);
+        var base=(it.name||'image').replace(/\.[^.]+$/,'').replace(/[\\/:*?"<>|]+/g,'_').slice(0,80)||'image';
+        it.out={blob:blob,size:blob.size,url:URL.createObjectURL(blob),name:base+'.'+(EXT[type]||'jpg'),w:d.w,h:d.h,type:type};
+      }else{anyFail=true;it.out=null;}
+      if(--pending===0){
+        btn.disabled=false;
+        render();
+        if(anyFail)toast('Some images could not be processed');
+        else toast('Processed '+items.length+(items.length===1?' image':' images'));
+        if(webpFellBack)toast('WebP export is not supported in this browser — those were saved as JPEG');
+      }
+    },type,q);
+  });
+}
+
+function render(){
+  var grid=$('#grid'),controls=$('#controls'),summary=$('#summary');
+  var has=items.length>0;
+  grid.hidden=!has;controls.hidden=!has;
+  grid.textContent='';
+  items.forEach(function(it){
+    var card=document.createElement('div');card.className='card';
+    var th=document.createElement('div');th.className='thumb';
+    var im=document.createElement('img');im.src=it.out?it.out.url:it.url;im.alt='';im.loading='lazy';
+    th.appendChild(im);
+    var meta=document.createElement('div');meta.className='meta';
+    var nm=document.createElement('div');nm.className='fname';nm.textContent=it.name;nm.title=it.name;
+    var l1=document.createElement('div');l1.className='dim';l1.textContent=fmtBytes(it.size)+' · '+it.w+'×'+it.h+(it.out?'':' · waiting to be processed');
+    meta.appendChild(nm);meta.appendChild(l1);
+    if(it.out){
+      var l2=document.createElement('div');l2.className='out';
+      l2.textContent='→ '+fmtBytes(it.out.size)+' · '+it.out.w+'×'+it.out.h+' · '+(EXT[it.out.type]||'jpg');
+      var pct=it.size>0?Math.round((1-it.out.size/it.size)*100):0;
+      if(pct>0){var b=document.createElement('span');b.className='save';b.textContent='−'+pct+'%';l2.appendChild(document.createTextNode(' '));l2.appendChild(b);}
+      meta.appendChild(l2);
+      var row=document.createElement('div');row.className='row';
+      var dl=document.createElement('button');dl.className='btn small';dl.type='button';dl.textContent='Download';dl.addEventListener('click',function(){download(it);});
+      var rm=document.createElement('button');rm.className='btn ghost small';rm.type='button';rm.textContent='Remove';rm.addEventListener('click',function(){removeItem(it.id);});
+      row.appendChild(dl);row.appendChild(rm);meta.appendChild(row);
+    }
+    card.appendChild(th);card.appendChild(meta);grid.appendChild(card);
+  });
+  var done=items.filter(function(i){return i.out;});
+  var sIn=0,sOut=0;done.forEach(function(i){sIn+=i.size;sOut+=i.out.size;});
+  summary.hidden=done.length===0;
+  if(done.length){
+    var pct=sIn>0?Math.round((1-sOut/sIn)*100):0;
+    $('#sumIn').textContent=fmtBytes(sIn);
+    $('#sumOut').textContent=fmtBytes(sOut);
+    $('#sumSaved').textContent=pct>0?('−'+pct+'%'):(pct<0?('+'+Math.abs(pct)+'% bigger'):'no change');
+  }
+  $('#processBtn').textContent='Process '+items.length+(items.length===1?' image':' images');
+}
+
+function download(it){
+  if(!it.out)return;
+  var a=document.createElement('a');a.href=it.out.url;a.download=it.out.name;
+  document.body.appendChild(a);a.click();a.remove();
+}
+function downloadAll(){
+  var list=items.filter(function(i){return i.out;});
+  if(!list.length){toast('Process first, then download');return;}
+  var i=0;
+  (function next(){
+    if(i>=list.length)return;
+    download(list[i++]);
+    setTimeout(next,260);
+  })();
+}
+function removeItem(id){
+  for(var i=0;i<items.length;i++){
+    if(items[i].id===id){
+      URL.revokeObjectURL(items[i].url);
+      if(items[i].out)URL.revokeObjectURL(items[i].out.url);
+      items.splice(i,1);break;
+    }
+  }
+  render();
+}
+function clearAll(){
+  items.forEach(function(i){URL.revokeObjectURL(i.url);if(i.out)URL.revokeObjectURL(i.out.url);});
+  items=[];render();toast('Cleared');
+}
+
+$('#processBtn').addEventListener('click',process);
+$('#clearBtn').addEventListener('click',clearAll);
+$('#dlAllBtn').addEventListener('click',downloadAll);
+
+var drop=$('#drop'),picker=$('#picker');
+['dragenter','dragover'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.add('hot');});});
+['dragleave','drop'].forEach(function(ev){drop.addEventListener(ev,function(e){e.preventDefault();drop.classList.remove('hot');});});
+drop.addEventListener('drop',function(e){e.preventDefault();addFiles(e.dataTransfer?e.dataTransfer.files:[]);});
+drop.addEventListener('click',function(){picker.click();});
+drop.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();picker.click();}});
+picker.addEventListener('change',function(){addFiles(picker.files);picker.value='';});
+window.addEventListener('paste',function(e){
+  if(e.clipboardData&&e.clipboardData.files&&e.clipboardData.files.length)addFiles(e.clipboardData.files);
+});
+
+function seed(){
+  var c=document.createElement('canvas');c.width=1280;c.height=850;
+  var x=c.getContext('2d');
+  var g=x.createLinearGradient(0,0,0,850);
+  g.addColorStop(0,'#1b2430');g.addColorStop(.55,'#3a3f52');g.addColorStop(1,'#12151b');
+  x.fillStyle=g;x.fillRect(0,0,1280,850);
+  x.fillStyle='rgba(230,180,80,.9)';x.beginPath();x.arc(980,210,86,0,Math.PI*2);x.fill();
+  x.fillStyle='rgba(230,180,80,.16)';x.beginPath();x.moveTo(0,700);x.quadraticCurveTo(320,540,640,660);x.quadraticCurveTo(960,760,1280,600);x.lineTo(1280,850);x.lineTo(0,850);x.closePath();x.fill();
+  x.fillStyle='rgba(255,255,255,.06)';x.beginPath();x.moveTo(0,780);x.quadraticCurveTo(400,660,800,760);x.quadraticCurveTo(1050,820,1280,740);x.lineTo(1280,850);x.lineTo(0,850);x.closePath();x.fill();
+  x.fillStyle='rgba(255,255,255,.8)';x.font='700 44px system-ui, sans-serif';x.fillText('SAMPLE',60,110);
+  x.fillStyle='rgba(255,255,255,.45)';x.font='400 23px system-ui, sans-serif';x.fillText('sample image generated in your browser — drop your own photos above',60,152);
+  c.toBlob(function(b){
+    if(!b)return;
+    try{addFiles([new File([b],'sample-photo.jpg',{type:'image/jpeg'})]);}catch(e){}
+  },'image/jpeg',.8);
+}
+seed();
+})();
+</script>
+</body>
+</html>
